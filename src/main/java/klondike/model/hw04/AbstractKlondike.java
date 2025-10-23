@@ -248,7 +248,7 @@ public abstract class AbstractKlondike implements KlondikeModel<ExtendedCard> {
 
     }
 
-    if (card != pile.size() - 1) {
+    if (!pile.getCards().get(card).isVisible()) {
       throw new IllegalArgumentException("card is not visible");
     }
 
