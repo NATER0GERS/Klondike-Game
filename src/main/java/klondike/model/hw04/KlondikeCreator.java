@@ -1,4 +1,4 @@
-package klondike.hw04;
+package klondike.model.hw04;
 
 import klondike.model.hw02.BasicKlondike;
 import klondike.model.hw02.ExtendedCard;
@@ -18,16 +18,12 @@ public class KlondikeCreator {
    * @return instance of KlondikeModel, either basic or whitehead or argumentException.
    */
   public static KlondikeModel<ExtendedCard> create(GameType type) {
-    switch (type) {
-      case BASIC:
-        return new BasicKlondike();
+    return switch (type) {
+      case BASIC -> new BasicKlondike();
 
-      case WHITEHEAD:
-        return new WhiteheadKlondike();
+      case WHITEHEAD ->new WhiteheadKlondike();
 
-      default:
-        throw new IllegalArgumentException("Unknown game type " + type);
-    }
+    };
   }
 
 

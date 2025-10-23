@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="klondike.PrivateControllerTests" tests="10" skipped="0" failures="0" errors="0" timestamp="2025-10-23T17:46:43" hostname="NATHAN-XPS" time="0.018">
+<testsuite name="klondike.PrivateControllerTests" tests="10" skipped="0" failures="0" errors="0" timestamp="2025-10-23T17:51:17" hostname="NATHAN-XPS" time="0.02">
   <properties/>
   <testcase name="testNullAppendableThrows" classname="klondike.PrivateControllerTests" time="0.006"/>
   <testcase name="testInvalidInputThrowsErrorMessage" classname="klondike.PrivateControllerTests" time="0.007"/>
   <testcase name="testMoveDrawToFoundationCommand" classname="klondike.PrivateControllerTests" time="0.001"/>
   <testcase name="testNullReadableThrows" classname="klondike.PrivateControllerTests" time="0.001"/>
-  <testcase name="testQuitImmediately" classname="klondike.PrivateControllerTests" time="0.0"/>
+  <testcase name="testQuitImmediately" classname="klondike.PrivateControllerTests" time="0.001"/>
   <testcase name="testMoveDrawCommandLogsCorrectly" classname="klondike.PrivateControllerTests" time="0.001"/>
   <testcase name="testMovePileCorrectly" classname="klondike.PrivateControllerTests" time="0.001"/>
   <testcase name="testIncompleteCommandAndQuits" classname="klondike.PrivateControllerTests" time="0.0"/>
   <testcase name="testQuitDuringMove" classname="klondike.PrivateControllerTests" time="0.001"/>
-  <testcase name="testMultipleCommandsBeforeQuit" classname="klondike.PrivateControllerTests" time="0.0"/>
+  <testcase name="testMultipleCommandsBeforeQuit" classname="klondike.PrivateControllerTests" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

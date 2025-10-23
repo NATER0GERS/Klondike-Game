@@ -1,4 +1,4 @@
-package klondike.hw04;
+package klondike.model.hw04;
 
 import java.util.ArrayList;
 import java.util.Collections;

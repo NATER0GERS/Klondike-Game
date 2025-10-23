@@ -4,14 +4,6 @@
 </file>
 <file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\controller\KlondikeTextualController.java">
 </file>
-<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\AbstractKlondike.java">
-</file>
-<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\Klondike.java">
-</file>
-<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\KlondikeCreator.java">
-</file>
-<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\WhiteheadKlondike.java">
-</file>
 <file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\BasicKlondike.java">
 </file>
 <file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\Card.java">
@@ -27,6 +19,16 @@
 <file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\Pile.java">
 </file>
 <file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\TableauPile.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw04\AbstractKlondike.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw04\Klondike.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw04\KlondikeCreator.java">
+<error line="24" column="22" severity="warning" message="&apos;-&gt;&apos; is not followed by whitespace." source="com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAfterCheck"/>
+<error line="24" column="22" severity="warning" message="WhitespaceAround: &apos;-&gt;&apos; is not followed by whitespace. Empty blocks                may only be represented as {} when not part of a multi-block statement (4.1.3)" source="com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAroundCheck"/>
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw04\WhiteheadKlondike.java">
 </file>
 <file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\view\KlondikeTextualView.java">
 </file>

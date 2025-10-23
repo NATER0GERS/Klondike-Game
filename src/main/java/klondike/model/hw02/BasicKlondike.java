@@ -1,7 +1,7 @@
 package klondike.model.hw02;
 
 import java.util.List;
-import klondike.hw04.AbstractKlondike;
+import klondike.model.hw04.AbstractKlondike;
 
 
 /**

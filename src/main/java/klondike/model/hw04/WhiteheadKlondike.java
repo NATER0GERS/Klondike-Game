@@ -1,4 +1,4 @@
-package klondike.hw04;
+package klondike.model.hw04;
 
 import java.util.List;
 import klondike.model.hw02.ExtendedCard;
