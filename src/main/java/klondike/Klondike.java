@@ -1,4 +1,4 @@
-package klondike.model.hw04;
+package klondike;
 
 
 import java.io.InputStreamReader;
@@ -6,6 +6,7 @@ import klondike.controller.KlondikeController;
 import klondike.controller.KlondikeTextualController;
 import klondike.model.hw02.ExtendedCard;
 import klondike.model.hw02.KlondikeModel;
+import klondike.model.hw04.KlondikeCreator;
 
 /**
  * Class to play game and select game mode, choose pile amounts and all the
