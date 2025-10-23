@@ -68,16 +68,16 @@ public abstract class AbstractKlondike implements KlondikeModel<ExtendedCard> {
     playPile.clear();
     drawPile.clear();
 
-    for (int i = 0; i < numPiles; i++) {
+    int index = 0;
+
+    for (int pileNum = 0; pileNum < numPiles; pileNum++) {
       tableau.add(new TableauPile());
     }
-
-    int index = 0;
 
     for (int pileCount = 0; pileCount < numPiles; pileCount++) {
       for (int pileNum = pileCount; pileNum < numPiles && index < currentDeck.size(); pileNum++) {
         ExtendedCard card = currentDeck.get(index++);
-        card.setVisible(shouldCardBeVisible(pileCount, pileNum));
+        card.setVisible(shouldCardBeVisible(pileNum, pileCount));
         tableau.get(pileNum).startGameAddCard(card);
       }
     }

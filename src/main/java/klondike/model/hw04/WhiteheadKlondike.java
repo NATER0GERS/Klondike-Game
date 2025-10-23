@@ -75,9 +75,7 @@ public class WhiteheadKlondike extends AbstractKlondike {
     }
 
     source.removeBottomCards(numCards);
-    for (ExtendedCard card : movingCards) {
-      destination.addCard(card);
-    }
+    destination.getCards().addAll(movingCards);
 
   }
 

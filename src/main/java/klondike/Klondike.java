@@ -59,8 +59,8 @@ public final class Klondike {
 
     controller.playGame(model, model.createNewDeck(), true, numPiles, numDraw);
 
-
   }
+
 }
 
 
