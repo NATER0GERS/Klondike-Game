@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CardModel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.model.hw02</a> &gt; <span class="el_source">CardModel.java</span></div><h1>CardModel.java</h1><pre class="source lang-java linenums">package klondike.model.hw02;
+
+import java.util.Objects;
+
+/**
+ * CardModel is intended to model a card in the game of Klondike.
+ * It creates values for the cards, such as 3 of hearts and king of diamonds.
+ */
+
+
+public class CardModel implements ExtendedCard {
+
+  private final String suit;
+  private final int value;
+<span class="fc" id="L15">  private boolean visible = false;</span>
+
+  /**
+   * Checks for exceptions for values too high or too low, or if it has no suit.
+   * If it passes its suit and value are returned.
+   *
+   * @param value card value 2 through Ace.
+   * @param suit  1 of 4 suits a card can be.
+   */
+<span class="fc" id="L24">  public CardModel(int value, String suit) {</span>
+<span class="pc bpc" id="L25" title="1 of 2 branches missed.">    if (value &lt; 1) {</span>
+<span class="nc" id="L26">      throw new IllegalArgumentException(&quot;Value cannot be below 1&quot;);</span>
+
+<span class="pc bpc" id="L28" title="1 of 2 branches missed.">    } else if (value &gt; 13) {</span>
+<span class="nc" id="L29">      throw new IllegalArgumentException(&quot;Value cannot be above 14&quot;);</span>
+    }
+
+<span class="pc bpc" id="L32" title="1 of 8 branches missed.">    if (!suit.equals(&quot;♣&quot;) &amp;&amp; !suit.equals(&quot;♢&quot;) &amp;&amp; !suit.equals(&quot;♡&quot;) &amp;&amp; !suit.equals(&quot;♠&quot;)) {</span>
+<span class="nc" id="L33">      throw new IllegalArgumentException(&quot;suit cannot be anything but ♣, ♢, ♡, or ♠&quot;);</span>
+    }
+
+<span class="fc" id="L36">    this.suit = suit;</span>
+<span class="fc" id="L37">    this.value = value;</span>
+<span class="fc" id="L38">    this.visible = false;</span>
+
+
+<span class="fc" id="L41">  }</span>
+
+  @Override
+  public int getValue() {
+<span class="fc" id="L45">    return value;</span>
+  }
+
+  @Override
+  public String getSuit() {
+<span class="nc" id="L50">    return suit;</span>
+  }
+
+  /**
+   * Converts all values to String and for the weird cases of Jack, Queen, King, and Ace.
+   *
+   * @return value of card and its suit.
+   */
+  public String toString() {
+
+
+    String cardValue;
+<span class="pc bpc" id="L62" title="3 of 5 branches missed.">    switch (value) {</span>
+<span class="nc" id="L63">      case 11 -&gt; cardValue = &quot;J&quot;;</span>
+<span class="nc" id="L64">      case 12 -&gt; cardValue = &quot;Q&quot;;</span>
+<span class="nc" id="L65">      case 13 -&gt; cardValue = &quot;K&quot;;</span>
+<span class="fc" id="L66">      case 1 -&gt; cardValue = &quot;A&quot;;</span>
+<span class="fc" id="L67">      default -&gt; cardValue = String.valueOf(value);</span>
+    }
+<span class="fc" id="L69">    return cardValue + suit;</span>
+  }
+
+
+  /**
+   * It checks to see if 2 cards in the memory are the same by checking value and suit.
+   * If they are both a math, they become 1.
+   *
+   * @param obj the thing we are comparing that too.
+   * @return 2 objects are equal, return true, 2 objects are not equal, return false.
+   */
+
+  @Override
+  public boolean equals(Object obj) {
+<span class="nc bnc" id="L83" title="All 2 branches missed.">    if (!(obj instanceof CardModel that)) {</span>
+<span class="nc" id="L84">      return false;</span>
+    }
+<span class="nc bnc" id="L86" title="All 4 branches missed.">    return this.suit.equals(that.suit) &amp;&amp; this.value == that.value;</span>
+  }
+
+  @Override
+  public int hashCode() {
+<span class="nc" id="L91">    return Objects.hash(suit, value);</span>
+  }
+
+  public boolean isVisible() {
+<span class="fc" id="L95">    return visible;</span>
+  }
+
+  public void setVisible(boolean visible) {
+<span class="fc" id="L99">    this.visible = visible;</span>
+<span class="fc" id="L100">  }</span>
+}
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

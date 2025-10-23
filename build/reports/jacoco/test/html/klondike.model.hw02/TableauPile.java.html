@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TableauPile.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.model.hw02</a> &gt; <span class="el_source">TableauPile.java</span></div><h1>TableauPile.java</h1><pre class="source lang-java linenums">package klondike.model.hw02;
+
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Tableau Pile sets the responsibilities the pile needs to check for in order
+ * for the game to follow the rules.
+ * Slightly different from foundation pile in the sense that the rules for
+ * the players Tableau pile is different from the rules for the foundation pile
+ * Rules that are different are this pile must start with king, the other must
+ * start with Ace, and this pile checks suit and only works if it's the opposite.
+ */
+
+<span class="fc" id="L16">public class TableauPile implements Pile {</span>
+<span class="fc" id="L17">  private final List&lt;ExtendedCard&gt; cards = new ArrayList&lt;&gt;();</span>
+
+
+  private boolean isBlack(ExtendedCard card) {
+<span class="nc bnc" id="L21" title="All 4 branches missed.">    return (card.getSuit().equals(&quot;♣&quot;) || card.getSuit().equals(&quot;♠&quot;));</span>
+  }
+
+  private boolean isOppositeColor(ExtendedCard card1, ExtendedCard card2) {
+<span class="nc bnc" id="L25" title="All 8 branches missed.">    return (isBlack(card1) &amp;&amp; !isBlack(card2) || isBlack(card2) &amp;&amp; !isBlack(card1));</span>
+  }
+
+  /**
+   * Class allows for tableau piles to have cards added
+   * on the start of the game.
+   *
+   * @param card card in the game.
+   */
+  public void startGameAddCard(final ExtendedCard card) {
+<span class="fc" id="L35">    cards.add(card);</span>
+<span class="fc" id="L36">  }</span>
+
+  @Override
+  public void addCard(final ExtendedCard card) {
+<span class="nc bnc" id="L40" title="All 2 branches missed.">    if (!canAddCard(card)) {</span>
+<span class="nc" id="L41">      throw new IllegalArgumentException(&quot;Can't add card to tableau pile&quot;);</span>
+    }
+<span class="nc" id="L43">    cards.add(card);</span>
+<span class="nc" id="L44">  }</span>
+
+  @Override
+  public ExtendedCard removeCard() {
+<span class="nc" id="L48">    return cards.remove(cards.size() - 1);</span>
+  }
+
+  @Override
+  public boolean isEmpty() {
+<span class="fc" id="L53">    return cards.isEmpty();</span>
+  }
+
+  @Override
+  public int size() {
+<span class="fc" id="L58">    return cards.size();</span>
+  }
+
+  @Override
+  public Card isVisible() {
+<span class="nc bnc" id="L63" title="All 2 branches missed.">    if (cards.isEmpty()) {</span>
+<span class="nc" id="L64">      return null;</span>
+    }
+<span class="nc" id="L66">    return cards.get(cards.size() - 1);</span>
+  }
+
+  @Override
+  public boolean canAddCard(ExtendedCard card) {
+<span class="nc bnc" id="L71" title="All 2 branches missed.">    if (cards.isEmpty()) {</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">      return card.getValue() == 13;</span>
+    }
+
+<span class="nc" id="L75">    ExtendedCard topCard = (ExtendedCard) isVisible();</span>
+<span class="nc" id="L76">    boolean oppositeColor = isOppositeColor(card, topCard);</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">    boolean correctValue = card.getValue() == topCard.getValue() - 1;</span>
+
+<span class="nc bnc" id="L79" title="All 4 branches missed.">    return oppositeColor &amp;&amp; correctValue;</span>
+  }
+
+  /**
+   * Gets the bottom cards from the pile.
+   *
+   * @param numCards number of cards.
+   * @return list of cards
+   */
+  public List&lt;ExtendedCard&gt; getBottomCards(int numCards) {
+<span class="nc bnc" id="L89" title="All 4 branches missed.">    if (numCards &lt;= 0 || numCards &gt; cards.size()) {</span>
+<span class="nc" id="L90">      throw new IllegalArgumentException(&quot;Selected number of cards is invalid&quot;);</span>
+    }
+<span class="nc" id="L92">    return new ArrayList&lt;&gt;(cards.subList(cards.size() - numCards, cards.size()));</span>
+  }
+
+
+  /**
+   * A helped for BasicKlondike to be able to move a set of cards, not just one.
+   * Very important for transferring a group of cards from a source and putting it
+   * in the destination pile.
+   *
+   * @param numCards the amount of cards wanted to move from the bottom.
+   */
+  public void removeBottomCards(int numCards) {
+<span class="nc bnc" id="L104" title="All 4 branches missed.">    if (numCards &lt;= 0 || numCards &gt; cards.size()) {</span>
+<span class="nc" id="L105">      throw new IllegalArgumentException(&quot;Can't remove bottom cards&quot;);</span>
+    }
+<span class="nc bnc" id="L107" title="All 2 branches missed.">    for (int movedCards = 0; movedCards &lt; numCards; movedCards++) {</span>
+<span class="nc" id="L108">      cards.remove(cards.size() - 1);</span>
+    }
+
+
+<span class="nc" id="L112">  }</span>
+
+  public List&lt;ExtendedCard&gt; getCards() {
+<span class="fc" id="L115">    return cards;</span>
+  }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>KlondikeTextualController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.controller</a> &gt; <span class="el_source">KlondikeTextualController.java</span></div><h1>KlondikeTextualController.java</h1><pre class="source lang-java linenums">package klondike.controller;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
+import klondike.model.hw02.Card;
+import klondike.model.hw02.ExtendedCard;
+import klondike.model.hw02.KlondikeModel;
+import klondike.view.KlondikeTextualView;
+
+
+/**
+ * Controller that takes in a user input, and outlays the games current state.
+ * Asks for a user input on what moves to make, and then edits the game with the users
+ * request assuming it is valid. Should end with telling you, you won or if they quit then
+ * game is over and their final score.
+ */
+public class KlondikeTextualController implements KlondikeController {
+  private final Scanner scan;
+  private final Appendable out;
+
+
+  /**
+   * Constructor for the controller that takes in an input as readable and outlays
+   * an input known as appendable.
+   *
+   * @param in  input from the user.
+   * @param out output of the game.
+   */
+<span class="fc" id="L31">  public KlondikeTextualController(Readable in, Appendable out) {</span>
+<span class="fc bfc" id="L32" title="All 4 branches covered.">    if (in == null || out == null) {</span>
+<span class="fc" id="L33">      throw new IllegalArgumentException(&quot;readable or appendable cannot be null&quot;);</span>
+    }
+<span class="fc" id="L35">    this.out = out;</span>
+<span class="fc" id="L36">    this.scan = new Scanner(in);</span>
+
+<span class="fc" id="L38">  }</span>
+
+  /**
+   * Need to add GameWon to check if user wins for special message. Cannot say
+   * game over when win based on assignment so we must implement a way to check
+   * if the user actually wins for a unique message.
+   *
+   * @param model model of klondike game.
+   * @return player won the game or not.
+   */
+  private boolean isGameWon(KlondikeModel&lt;?&gt; model) {
+<span class="fc" id="L49">    int numFoundations = model.getNumFoundations();</span>
+<span class="pc bpc" id="L50" title="1 of 2 branches missed.">    for (int foundation = 0; foundation &lt; numFoundations; foundation++) {</span>
+      try {
+<span class="nc" id="L52">        ExtendedCard topCard = (ExtendedCard) model.getCardAt(foundation);</span>
+<span class="nc bnc" id="L53" title="All 4 branches missed.">        if (topCard == null || topCard.getValue() != 13) {</span>
+<span class="nc" id="L54">          return false;</span>
+        }
+<span class="nc" id="L56">      } catch (Exception e) {</span>
+<span class="nc" id="L57">        return false;</span>
+<span class="nc" id="L58">      }</span>
+    }
+<span class="fc" id="L60">    return true;</span>
+  }
+
+
+  @Override
+  public &lt;C extends Card&gt; void playGame(KlondikeModel&lt;C&gt; model, List&lt;C&gt; deck,
+                                        boolean shuffle, int numPiles, int numDraw) {
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">    if (model == null) {</span>
+<span class="nc" id="L68">      throw new IllegalArgumentException(&quot;model cannot be null&quot;);</span>
+    }
+<span class="fc" id="L70">    KlondikeTextualView view = new KlondikeTextualView(model, out);</span>
+
+    try {
+      try {
+<span class="fc" id="L74">        model.startGame(deck, shuffle, numPiles, numDraw);</span>
+<span class="nc" id="L75">      } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L76">        throw new IllegalStateException(&quot;Game cannot be started.&quot;, e);</span>
+<span class="fc" id="L77">      }</span>
+
+<span class="fc" id="L79">      printGameState(view, model);</span>
+
+<span class="fc bfc" id="L81" title="All 2 branches covered.">      while (!model.isGameOver()) {</span>
+        try {
+<span class="fc" id="L83">          boolean successfulMove = readInput(model);</span>
+<span class="pc bpc" id="L84" title="1 of 4 branches missed.">          if (successfulMove &amp;&amp; !model.isGameOver()) {</span>
+<span class="fc" id="L85">            printGameState(view, model);</span>
+          }
+<span class="fc" id="L87">        } catch (QuitException e) {</span>
+<span class="fc" id="L88">          transmitGameQuit(view, model);</span>
+<span class="fc" id="L89">          return;</span>
+<span class="fc" id="L90">        }</span>
+      }
+<span class="fc" id="L92">      transmitGameOver(view, model);</span>
+<span class="fc" id="L93">    } catch (IOException | NoSuchElementException e) {</span>
+<span class="fc" id="L94">      throw new IllegalStateException(&quot;unable to read input&quot;, e);</span>
+<span class="fc" id="L95">    }</span>
+<span class="fc" id="L96">  }</span>
+
+  /**
+   * Print message for user to see.
+   *
+   * @param message message the user will see in output.
+   * @throws IOException if input or output fails.
+   */
+  private void transmit(String message) throws IOException {
+<span class="fc" id="L105">    out.append(message).append(&quot;\n&quot;);</span>
+<span class="fc" id="L106">  }</span>
+
+  private void printGameState(KlondikeTextualView view, KlondikeModel&lt;?&gt; model) throws IOException {
+<span class="fc" id="L109">    view.render();</span>
+<span class="fc" id="L110">    transmit(&quot;Score: &quot; + model.getScore());</span>
+<span class="fc" id="L111">  }</span>
+
+
+  private int readInt() throws IOException {
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">    while (scan.hasNext()) {</span>
+<span class="fc" id="L116">      String token = scan.next();</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">      if (token.equalsIgnoreCase(&quot;q&quot;)) {</span>
+<span class="fc" id="L118">        throw new QuitException();</span>
+      }
+      try {
+<span class="fc" id="L121">        return Integer.parseInt(token);</span>
+<span class="nc" id="L122">      } catch (NumberFormatException e) {</span>
+<span class="nc" id="L123">        transmit(&quot;Invalid move. Play again.&quot;);</span>
+      }
+<span class="nc" id="L125">    }</span>
+<span class="nc" id="L126">    throw new NoSuchElementException();</span>
+  }
+
+  private boolean readInput(KlondikeModel&lt;?&gt; model) throws IOException {
+<span class="fc bfc" id="L130" title="All 2 branches covered.">    if (!scan.hasNext()) {</span>
+<span class="fc" id="L131">      throw new NoSuchElementException();</span>
+    }
+<span class="fc" id="L133">    String input = scan.next();</span>
+
+<span class="fc bfc" id="L135" title="All 2 branches covered.">    if (input.equalsIgnoreCase(&quot;q&quot;)) {</span>
+<span class="fc" id="L136">      throw new QuitException();</span>
+    }
+
+    try {
+<span class="fc bfc" id="L140" title="All 2 branches covered.">      if (input.equalsIgnoreCase(&quot;mpp&quot;)) {</span>
+<span class="fc" id="L141">        model.movePile(readInt() - 1, readInt(), readInt() - 1);</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">      } else if (input.equalsIgnoreCase(&quot;md&quot;)) {</span>
+<span class="fc" id="L143">        model.moveDraw(readInt() - 1);</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">      } else if (input.equalsIgnoreCase(&quot;mpf&quot;)) {</span>
+<span class="fc" id="L145">        model.moveToFoundation(readInt() - 1, readInt() - 1);</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">      } else if (input.equalsIgnoreCase(&quot;mdf&quot;)) {</span>
+<span class="fc" id="L147">        model.moveDrawToFoundation(readInt() - 1);</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">      } else if (input.equalsIgnoreCase(&quot;dd&quot;)) {</span>
+<span class="fc" id="L149">        model.discardDraw();</span>
+      } else {
+<span class="fc" id="L151">        transmit(&quot;Invalid move. Play again.&quot;);</span>
+<span class="fc" id="L152">        return false;</span>
+      }
+<span class="fc" id="L154">      return true;</span>
+<span class="fc" id="L155">    } catch (IllegalArgumentException | IllegalStateException e) {</span>
+<span class="fc" id="L156">      transmit(&quot;Invalid move. Play again. &quot; + e.getMessage());</span>
+<span class="fc" id="L157">      return false;</span>
+    }
+  }
+
+  private void transmitGameOver(KlondikeTextualView view, KlondikeModel&lt;?&gt; model)
+      throws IOException {
+<span class="fc" id="L163">    view.render();</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">    if (isGameWon(model)) {</span>
+<span class="fc" id="L165">      transmit(&quot;You win!&quot;);</span>
+    } else {
+<span class="nc" id="L167">      transmit(&quot;Game over. Score: &quot; + model.getScore());</span>
+    }
+<span class="fc" id="L169">  }</span>
+
+  private void transmitGameQuit(KlondikeTextualView view, KlondikeModel&lt;?&gt; model)
+      throws IOException {
+<span class="fc" id="L173">    transmit(&quot;Game quit!&quot;);</span>
+<span class="fc" id="L174">    transmit(&quot;State of game when quit:&quot;);</span>
+<span class="fc" id="L175">    transmit(&quot;Score: &quot; + model.getScore());</span>
+<span class="fc" id="L176">  }</span>
+
+  private static class QuitException extends RuntimeException {
+  }
+}
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

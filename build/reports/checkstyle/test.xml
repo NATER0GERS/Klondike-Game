@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.23.1">
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\test\java\klondike\KlondikeModelTests.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\test\java\klondike\KlondikeViewTests.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\test\java\klondike\mocks\MockKlondikeModel.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\test\java\klondike\PrivateControllerTests.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\test\java\klondike\PublicControllerTests.java">
+</file>
+</checkstyle>

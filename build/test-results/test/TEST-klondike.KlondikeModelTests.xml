@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="klondike.KlondikeModelTests" tests="19" skipped="0" failures="0" errors="0" timestamp="2025-10-23T17:46:42" hostname="NATHAN-XPS" time="0.034">
+  <properties/>
+  <testcase name="aceToFoundation" classname="klondike.KlondikeModelTests" time="0.019"/>
+  <testcase name="typicalGameStartup" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testStartGame" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="testFoundationNotNullAfterStart" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="noCardsLostOnShuffle" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="test4Aces" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testStartGameWithNullDeck" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testEmptyFoundationAtStart" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testMoveToFoundationNonAceCard" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="largestPossibleGame" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="testMovePileInvalidDestinationIndex" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testCreateCompleteDeck" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="drawPileSizeTooLarge" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="testMovePileBeforeStart" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="tooLargeOfGame" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testStartGameWithZeroPiles" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <testcase name="testVisibleCards" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="smallestPossibleGame" classname="klondike.KlondikeModelTests" time="0.0"/>
+  <testcase name="testMovePileInvalidSourceIndex" classname="klondike.KlondikeModelTests" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WhiteheadKlondike.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">easygo</a> &gt; <a href="index.source.html" class="el_package">klondike.hw04</a> &gt; <span class="el_source">WhiteheadKlondike.java</span></div><h1>WhiteheadKlondike.java</h1><pre class="source lang-java linenums">package klondike.hw04;
+
+import java.util.List;
+import klondike.model.hw02.ExtendedCard;
+import klondike.model.hw02.TableauPile;
+
+
+/**
+ * Whitehead is a variation of klondike that uses same suit descending while every card
+ * is face up. A slight variation in rules are changed to make the game completely unique
+ * from BasicKlondike.
+ */
+<span class="nc" id="L13">public class WhiteheadKlondike extends AbstractKlondike {</span>
+
+  @Override
+  protected boolean shouldCardBeVisible(int pileCount, int pileNum) {
+<span class="nc" id="L17">    return true;</span>
+  }
+
+  /**
+   * Moving pile from source to destination following the rules of must be same suit
+   * and descending value.
+   *
+   * @param srcPile  the 0-based index (from the left) of the pile to be moved
+   * @param numCards how many cards to be moved from that pile
+   * @param destPile the 0-based index (from the left) of the destination pile for the moved cards
+   */
+  @Override
+  public void movePile(int srcPile, int numCards, int destPile) {
+
+<span class="nc bnc" id="L31" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L32">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+    }
+
+<span class="nc bnc" id="L35" title="All 4 branches missed.">    if (srcPile &lt; 0 || srcPile &gt;= tableau.size()) {</span>
+<span class="nc" id="L36">      throw new IllegalArgumentException(&quot;Source pile does not exist&quot;);</span>
+    }
+
+<span class="nc bnc" id="L39" title="All 4 branches missed.">    if (destPile &lt; 0 || destPile &gt;= tableau.size()) {</span>
+<span class="nc" id="L40">      throw new IllegalArgumentException(&quot;Destination pile does not exist&quot;);</span>
+    }
+
+<span class="nc bnc" id="L43" title="All 2 branches missed.">    if (srcPile == destPile) {</span>
+<span class="nc" id="L44">      throw new IllegalArgumentException(&quot;Source and destination pile are the same&quot;);</span>
+    }
+
+<span class="nc" id="L47">    TableauPile source = tableau.get(srcPile);</span>
+<span class="nc" id="L48">    TableauPile destination = tableau.get(destPile);</span>
+
+<span class="nc bnc" id="L50" title="All 4 branches missed.">    if (numCards &gt; source.size() || numCards &lt;= 0) {</span>
+<span class="nc" id="L51">      throw new IllegalArgumentException(&quot;Invalid number of cards to move&quot;);</span>
+    }
+
+<span class="nc" id="L54">    List&lt;ExtendedCard&gt; movingCards = source.getBottomCards(numCards);</span>
+
+<span class="nc bnc" id="L56" title="All 2 branches missed.">    for (int card = 0; card &lt; movingCards.size() - 1; card++) {</span>
+<span class="nc" id="L57">      ExtendedCard upper = movingCards.get(card);</span>
+<span class="nc" id="L58">      ExtendedCard lower = movingCards.get(card + 1);</span>
+
+<span class="nc bnc" id="L60" title="All 2 branches missed.">      if (!upper.getSuit().equals(lower.getSuit())</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">          || upper.getValue() != lower.getValue() + 1) {</span>
+<span class="nc" id="L62">        throw new IllegalStateException(&quot;Cards must be same-suit and descending&quot;);</span>
+      }
+    }
+
+<span class="nc" id="L66">    ExtendedCard topMovingCard = movingCards.get(0);</span>
+
+<span class="nc bnc" id="L68" title="All 2 branches missed.">    if (!destination.isEmpty()) {</span>
+<span class="nc" id="L69">      ExtendedCard topDestCard = destination.getCards().get(destination.size() - 1);</span>
+
+<span class="nc bnc" id="L71" title="All 2 branches missed.">      if (!sameColor(topMovingCard, topDestCard)</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">          || topDestCard.getValue() != topMovingCard.getValue() + 1) {</span>
+<span class="nc" id="L73">        throw new IllegalStateException(&quot;Invalid move: wrong color or value&quot;);</span>
+      }
+    }
+
+<span class="nc" id="L77">    source.removeBottomCards(numCards);</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">    for (ExtendedCard card : movingCards) {</span>
+<span class="nc" id="L79">      destination.addCard(card);</span>
+<span class="nc" id="L80">    }</span>
+<span class="nc" id="L81">  }</span>
+
+
+  @Override
+  protected boolean canMoveTo(ExtendedCard source, ExtendedCard destination) {
+<span class="nc bnc" id="L86" title="All 4 branches missed.">    return sameColor(source, destination) &amp;&amp; source.getValue() == destination.getValue() - 1;</span>
+  }
+
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

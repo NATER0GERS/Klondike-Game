@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.23.1">
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\controller\KlondikeController.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\controller\KlondikeTextualController.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\AbstractKlondike.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\Klondike.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\KlondikeCreator.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\hw04\WhiteheadKlondike.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\BasicKlondike.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\Card.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\CardModel.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\ExtendedCard.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\FoundationPile.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\KlondikeModel.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\Pile.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\model\hw02\TableauPile.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\view\KlondikeTextualView.java">
+</file>
+<file name="C:\Users\natha\OOD\f25-hw04-NATER0GERS\src\main\java\klondike\view\TextualView.java">
+</file>
+</checkstyle>
