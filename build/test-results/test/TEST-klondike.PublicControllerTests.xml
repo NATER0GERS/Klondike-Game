@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="klondike.PublicControllerTests" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-10-23T18:09:33" hostname="NATHAN-XPS" time="0.004">
+<testsuite name="klondike.PublicControllerTests" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-10-23T18:27:41" hostname="NATHAN-XPS" time="0.005">
   <properties/>
-  <testcase name="testCatchEmptyInput" classname="klondike.PublicControllerTests" time="0.001"/>
-  <testcase name="testQuitImmediately" classname="klondike.PublicControllerTests" time="0.001"/>
-  <testcase name="testGameOverMessage" classname="klondike.PublicControllerTests" time="0.001"/>
+  <testcase name="testCatchEmptyInput" classname="klondike.PublicControllerTests" time="0.002"/>
+  <testcase name="testQuitImmediately" classname="klondike.PublicControllerTests" time="0.0"/>
+  <testcase name="testGameOverMessage" classname="klondike.PublicControllerTests" time="0.0"/>
   <testcase name="testInvalidCommandThenQuit" classname="klondike.PublicControllerTests" time="0.0"/>
   <testcase name="testMovePileOutOfRange" classname="klondike.PublicControllerTests" time="0.001"/>
   <testcase name="testValidInputMovePileToFoundation" classname="klondike.PublicControllerTests" time="0.0"/>
-  <testcase name="testValidCommandsThenQuit" classname="klondike.PublicControllerTests" time="0.0"/>
+  <testcase name="testValidCommandsThenQuit" classname="klondike.PublicControllerTests" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

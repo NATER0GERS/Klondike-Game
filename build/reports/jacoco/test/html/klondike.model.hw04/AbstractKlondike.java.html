@@ -248,7 +248,7 @@ import klondike.model.hw02.TableauPile;
 
     }
 
-<span class="pc bpc" id="L251" title="1 of 2 branches missed.">    if (card != pile.size() - 1) {</span>
+<span class="pc bpc" id="L251" title="1 of 2 branches missed.">    if (!pile.getCards().get(card).isVisible()) {</span>
 <span class="nc" id="L252">      throw new IllegalArgumentException(&quot;card is not visible&quot;);</span>
     }
 

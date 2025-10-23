@@ -68,22 +68,21 @@ public class WhiteheadKlondike extends AbstractKlondike {
     if (!destination.isEmpty()) {
       ExtendedCard topDestCard = destination.getCards().get(destination.size() - 1);
 
-      if (!sameColor(topMovingCard, topDestCard)
+      if (!topMovingCard.getSuit().equals(topDestCard.getSuit())
           || topDestCard.getValue() != topMovingCard.getValue() + 1) {
-        throw new IllegalStateException("Invalid move: wrong color or value");
+        throw new IllegalArgumentException("Invalid move: wrong suit or value");
       }
     }
 
     source.removeBottomCards(numCards);
-    for (ExtendedCard card : movingCards) {
-      destination.addCard(card);
-    }
+    destination.getCards().addAll(movingCards);
   }
 
 
   @Override
   protected boolean canMoveTo(ExtendedCard source, ExtendedCard destination) {
-    return sameColor(source, destination) && source.getValue() == destination.getValue() - 1;
+    return source.getSuit().equals(destination.getSuit())
+        && source.getValue() == destination.getValue() - 1;
   }
 
 }

@@ -68,22 +68,21 @@ import klondike.model.hw02.TableauPile;
 <span class="nc bnc" id="L68" title="All 2 branches missed.">    if (!destination.isEmpty()) {</span>
 <span class="nc" id="L69">      ExtendedCard topDestCard = destination.getCards().get(destination.size() - 1);</span>
 
-<span class="nc bnc" id="L71" title="All 2 branches missed.">      if (!sameColor(topMovingCard, topDestCard)</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">      if (!topMovingCard.getSuit().equals(topDestCard.getSuit())</span>
 <span class="nc bnc" id="L72" title="All 2 branches missed.">          || topDestCard.getValue() != topMovingCard.getValue() + 1) {</span>
-<span class="nc" id="L73">        throw new IllegalStateException(&quot;Invalid move: wrong color or value&quot;);</span>
+<span class="nc" id="L73">        throw new IllegalArgumentException(&quot;Invalid move: wrong suit or value&quot;);</span>
       }
     }
 
 <span class="nc" id="L77">    source.removeBottomCards(numCards);</span>
-<span class="nc bnc" id="L78" title="All 2 branches missed.">    for (ExtendedCard card : movingCards) {</span>
-<span class="nc" id="L79">      destination.addCard(card);</span>
-<span class="nc" id="L80">    }</span>
-<span class="nc" id="L81">  }</span>
+<span class="nc" id="L78">    destination.getCards().addAll(movingCards);</span>
+<span class="nc" id="L79">  }</span>
 
 
   @Override
   protected boolean canMoveTo(ExtendedCard source, ExtendedCard destination) {
-<span class="nc bnc" id="L86" title="All 4 branches missed.">    return sameColor(source, destination) &amp;&amp; source.getValue() == destination.getValue() - 1;</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">    return source.getSuit().equals(destination.getSuit())</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">        &amp;&amp; source.getValue() == destination.getValue() - 1;</span>
   }
 
 }
