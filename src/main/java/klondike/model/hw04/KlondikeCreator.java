@@ -21,7 +21,7 @@ public class KlondikeCreator {
     return switch (type) {
       case BASIC -> new BasicKlondike();
 
-      case WHITEHEAD ->new WhiteheadKlondike();
+      case WHITEHEAD -> new WhiteheadKlondike();
 
     };
   }
