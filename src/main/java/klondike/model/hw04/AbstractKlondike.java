@@ -328,8 +328,8 @@ public abstract class AbstractKlondike implements KlondikeModel<ExtendedCard> {
     if (destPile < 0 || destPile >= tableau.size()) {
       throw new IllegalArgumentException("destination pile does not exist");
     }
-    if (drawPile.isEmpty()) {
-      throw new IllegalStateException("draw pile is empty");
+    if (discardPile.isEmpty()) {
+      throw new IllegalStateException("discard pile is empty");
     }
 
     ExtendedCard topDrawCard = discardPile.remove(discardPile.size() - 1);
