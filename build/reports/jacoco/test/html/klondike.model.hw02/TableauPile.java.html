@@ -45,7 +45,7 @@ import java.util.List;
 
   @Override
   public ExtendedCard removeCard() {
-<span class="nc" id="L48">    return cards.remove(cards.size() - 1);</span>
+<span class="fc" id="L48">    return cards.remove(cards.size() - 1);</span>
   }
 
   @Override
@@ -86,10 +86,10 @@ import java.util.List;
    * @return list of cards
    */
   public List&lt;ExtendedCard&gt; getBottomCards(int numCards) {
-<span class="nc bnc" id="L89" title="All 4 branches missed.">    if (numCards &lt;= 0 || numCards &gt; cards.size()) {</span>
+<span class="pc bpc" id="L89" title="2 of 4 branches missed.">    if (numCards &lt;= 0 || numCards &gt; cards.size()) {</span>
 <span class="nc" id="L90">      throw new IllegalArgumentException(&quot;Selected number of cards is invalid&quot;);</span>
     }
-<span class="nc" id="L92">    return new ArrayList&lt;&gt;(cards.subList(cards.size() - numCards, cards.size()));</span>
+<span class="fc" id="L92">    return new ArrayList&lt;&gt;(cards.subList(cards.size() - numCards, cards.size()));</span>
   }
 
 

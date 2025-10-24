@@ -47,7 +47,7 @@ public class CardModel implements ExtendedCard {
 
   @Override
   public String getSuit() {
-<span class="nc" id="L50">    return suit;</span>
+<span class="fc" id="L50">    return suit;</span>
   }
 
   /**
@@ -80,10 +80,10 @@ public class CardModel implements ExtendedCard {
 
   @Override
   public boolean equals(Object obj) {
-<span class="nc bnc" id="L83" title="All 2 branches missed.">    if (!(obj instanceof CardModel that)) {</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">    if (!(obj instanceof CardModel that)) {</span>
 <span class="nc" id="L84">      return false;</span>
     }
-<span class="nc bnc" id="L86" title="All 4 branches missed.">    return this.suit.equals(that.suit) &amp;&amp; this.value == that.value;</span>
+<span class="pc bpc" id="L86" title="2 of 4 branches missed.">    return this.suit.equals(that.suit) &amp;&amp; this.value == that.value;</span>
   }
 
   @Override

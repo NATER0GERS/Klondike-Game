@@ -71,31 +71,32 @@ import klondike.model.hw02.TableauPile;
 <span class="fc" id="L71">    int index = 0;</span>
 
 <span class="fc bfc" id="L73" title="All 2 branches covered.">    for (int pileNum = 0; pileNum &lt; numPiles; pileNum++) {</span>
-<span class="fc" id="L74">      TableauPile pile = new TableauPile();</span>
+<span class="fc" id="L74">      tableau.add(new TableauPile());</span>
+    }
 
-<span class="pc bpc" id="L76" title="1 of 4 branches missed.">      for (int pileCount = 0; pileCount &lt;= pileNum &amp;&amp; index &lt; currentDeck.size(); pileCount++) {</span>
-<span class="fc" id="L77">        ExtendedCard card = currentDeck.get(index++);</span>
-<span class="fc" id="L78">        card.setVisible(shouldCardBeVisible(pileCount, pileNum));</span>
-<span class="fc" id="L79">        pile.startGameAddCard(card);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">    for (int pileCount = 0; pileCount &lt; numPiles; pileCount++) {</span>
+<span class="pc bpc" id="L78" title="1 of 4 branches missed.">      for (int pileNum = pileCount; pileNum &lt; numPiles &amp;&amp; index &lt; currentDeck.size(); pileNum++) {</span>
+<span class="fc" id="L79">        ExtendedCard card = currentDeck.get(index++);</span>
+<span class="fc" id="L80">        card.setVisible(shouldCardBeVisible(pileNum, pileCount));</span>
+<span class="fc" id="L81">        tableau.get(pileNum).startGameAddCard(card);</span>
       }
-<span class="fc" id="L81">      tableau.add(pile);</span>
     }
 
-<span class="fc" id="L84">    int drawCount = Math.min(numDraw, currentDeck.size() - index);</span>
-<span class="fc bfc" id="L85" title="All 2 branches covered.">    for (int count = 0; count &lt; drawCount; count++) {</span>
-<span class="fc" id="L86">      drawPile.add(currentDeck.get(index++));</span>
+<span class="fc" id="L85">    int drawCount = Math.min(numDraw, currentDeck.size() - index);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">    for (int count = 0; count &lt; drawCount; count++) {</span>
+<span class="fc" id="L87">      drawPile.add(currentDeck.get(index++));</span>
     }
-<span class="fc" id="L88">    playPile = new ArrayList&lt;&gt;(currentDeck.subList(index, currentDeck.size()));</span>
+<span class="fc" id="L89">    playPile = new ArrayList&lt;&gt;(currentDeck.subList(index, currentDeck.size()));</span>
 
 
-<span class="fc bfc" id="L91" title="All 2 branches covered.">    for (int foundationIdx = 0; foundationIdx &lt; 4; foundationIdx++) {</span>
-<span class="fc" id="L92">      foundation.add(new FoundationPile());</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">    for (int foundationIdx = 0; foundationIdx &lt; 4; foundationIdx++) {</span>
+<span class="fc" id="L93">      foundation.add(new FoundationPile());</span>
     }
 
-<span class="fc" id="L95">    this.numDraw = numDraw;</span>
-<span class="fc" id="L96">    this.numPiles = numPiles;</span>
-<span class="fc" id="L97">    this.gameStarted = true;</span>
-<span class="fc" id="L98">  }</span>
+<span class="fc" id="L96">    this.numDraw = numDraw;</span>
+<span class="fc" id="L97">    this.numPiles = numPiles;</span>
+<span class="fc" id="L98">    this.gameStarted = true;</span>
+<span class="fc" id="L99">  }</span>
 
   /**
    * shouldCardBeVisible allows for checking what card should be visible,
@@ -106,48 +107,48 @@ import klondike.model.hw02.TableauPile;
    * @return only top card is visible
    */
   protected boolean shouldCardBeVisible(int pileCount, int pileNum) {
-<span class="fc bfc" id="L109" title="All 2 branches covered.">    return pileCount == pileNum;</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">    return pileCount == pileNum;</span>
   }
 
   @Override
   public List&lt;ExtendedCard&gt; createNewDeck() {
-<span class="fc" id="L114">    List&lt;ExtendedCard&gt; deck = new ArrayList&lt;&gt;();</span>
-<span class="fc" id="L115">    String[] suits = {&quot;♣&quot;, &quot;♡&quot;, &quot;♠&quot;, &quot;♢&quot;};</span>
-<span class="fc bfc" id="L116" title="All 2 branches covered.">    for (int value = 1; value &lt;= 13; value++) {</span>
-<span class="fc bfc" id="L117" title="All 2 branches covered.">      for (String suit : suits) {</span>
-<span class="fc" id="L118">        deck.add(new CardModel(value, suit));</span>
+<span class="fc" id="L115">    List&lt;ExtendedCard&gt; deck = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L116">    String[] suits = {&quot;♣&quot;, &quot;♡&quot;, &quot;♠&quot;, &quot;♢&quot;};</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">    for (int value = 1; value &lt;= 13; value++) {</span>
+<span class="fc bfc" id="L118" title="All 2 branches covered.">      for (String suit : suits) {</span>
+<span class="fc" id="L119">        deck.add(new CardModel(value, suit));</span>
       }
     }
-<span class="fc" id="L121">    return deck;</span>
+<span class="fc" id="L122">    return deck;</span>
   }
 
   @Override
   public int getNumRows() {
-<span class="nc bnc" id="L126" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L127">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="nc bnc" id="L127" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L128">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
-<span class="nc" id="L129">    return tableau.size();</span>
+<span class="nc" id="L130">    return tableau.size();</span>
   }
 
   @Override
   public int getNumPiles() throws IllegalStateException {
-<span class="pc bpc" id="L134" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L135">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L136">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="fc" id="L138">    int maxHeight = 0;</span>
-<span class="fc bfc" id="L139" title="All 2 branches covered.">    for (TableauPile pile : tableau) {</span>
-<span class="fc" id="L140">      maxHeight = Math.max(maxHeight, pile.size());</span>
-<span class="fc" id="L141">    }</span>
-<span class="fc" id="L142">    return maxHeight;</span>
+<span class="fc" id="L139">    int maxHeight = 0;</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">    for (TableauPile pile : tableau) {</span>
+<span class="fc" id="L141">      maxHeight = Math.max(maxHeight, pile.size());</span>
+<span class="fc" id="L142">    }</span>
+<span class="fc" id="L143">    return maxHeight;</span>
   }
 
   @Override
   public int getNumDraw() throws IllegalStateException {
-<span class="pc bpc" id="L147" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L148">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L149">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
-<span class="fc" id="L150">    return numDraw;</span>
+<span class="fc" id="L151">    return numDraw;</span>
   }
 
   /**
@@ -162,66 +163,66 @@ import klondike.model.hw02.TableauPile;
 
   @Override
   public boolean isGameOver() throws IllegalStateException {
-<span class="nc bnc" id="L165" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L166">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L167">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="nc bnc" id="L169" title="All 4 branches missed.">    if (!drawPile.isEmpty() || !discardPile.isEmpty()) {</span>
-<span class="nc" id="L170">      return false;</span>
+<span class="nc bnc" id="L170" title="All 4 branches missed.">    if (!drawPile.isEmpty() || !discardPile.isEmpty()) {</span>
+<span class="nc" id="L171">      return false;</span>
     }
 
-<span class="nc bnc" id="L173" title="All 2 branches missed.">    for (int sourcePileIndex = 0; sourcePileIndex &lt; tableau.size(); sourcePileIndex++) {</span>
-<span class="nc" id="L174">      TableauPile sourcePile = tableau.get(sourcePileIndex);</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">    for (int sourcePileIndex = 0; sourcePileIndex &lt; tableau.size(); sourcePileIndex++) {</span>
+<span class="nc" id="L175">      TableauPile sourcePile = tableau.get(sourcePileIndex);</span>
 
-<span class="nc bnc" id="L176" title="All 2 branches missed.">      if (!sourcePile.isEmpty()) {</span>
-<span class="nc" id="L177">        ExtendedCard topSourceCard = sourcePile.getCards()</span>
-<span class="nc" id="L178">            .get(sourcePile.size() - 1);</span>
+<span class="nc bnc" id="L177" title="All 2 branches missed.">      if (!sourcePile.isEmpty()) {</span>
+<span class="nc" id="L178">        ExtendedCard topSourceCard = sourcePile.getCards()</span>
+<span class="nc" id="L179">            .get(sourcePile.size() - 1);</span>
 
-<span class="nc bnc" id="L180" title="All 2 branches missed.">        for (FoundationPile foundationPile : foundation) {</span>
-<span class="nc bnc" id="L181" title="All 2 branches missed.">          if (foundationPile.canAddCard(topSourceCard)) {</span>
-<span class="nc" id="L182">            return false;</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">        for (FoundationPile foundationPile : foundation) {</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">          if (foundationPile.canAddCard(topSourceCard)) {</span>
+<span class="nc" id="L183">            return false;</span>
           }
-<span class="nc" id="L184">        }</span>
-<span class="nc bnc" id="L185" title="All 2 branches missed.">        for (int targetPileIndex = 0; targetPileIndex &lt; tableau.size(); targetPileIndex++) {</span>
-<span class="nc bnc" id="L186" title="All 2 branches missed.">          if (sourcePileIndex != targetPileIndex) {</span>
-<span class="nc" id="L187">            TableauPile targetPile = tableau.get(targetPileIndex);</span>
-<span class="nc bnc" id="L188" title="All 2 branches missed.">            if (targetPile.canAddCard(topSourceCard)) {</span>
-<span class="nc" id="L189">              return false;</span>
+<span class="nc" id="L185">        }</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">        for (int targetPileIndex = 0; targetPileIndex &lt; tableau.size(); targetPileIndex++) {</span>
+<span class="nc bnc" id="L187" title="All 2 branches missed.">          if (sourcePileIndex != targetPileIndex) {</span>
+<span class="nc" id="L188">            TableauPile targetPile = tableau.get(targetPileIndex);</span>
+<span class="nc bnc" id="L189" title="All 2 branches missed.">            if (targetPile.canAddCard(topSourceCard)) {</span>
+<span class="nc" id="L190">              return false;</span>
             }
           }
         }
       }
     }
 
-<span class="nc" id="L196">    return true;</span>
+<span class="nc" id="L197">    return true;</span>
   }
 
   @Override
   public int getScore() throws IllegalStateException {
-<span class="nc bnc" id="L201" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L202">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L203">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="nc" id="L205">    int score = 0;</span>
+<span class="nc" id="L206">    int score = 0;</span>
 
-<span class="nc bnc" id="L207" title="All 2 branches missed.">    for (FoundationPile pile : foundation) {</span>
-<span class="nc bnc" id="L208" title="All 2 branches missed.">      if (!pile.isEmpty()) {</span>
-<span class="nc" id="L209">        score += pile.getCards().get(pile.size() - 1).getValue();</span>
+<span class="nc bnc" id="L208" title="All 2 branches missed.">    for (FoundationPile pile : foundation) {</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">      if (!pile.isEmpty()) {</span>
+<span class="nc" id="L210">        score += pile.getCards().get(pile.size() - 1).getValue();</span>
       }
-<span class="nc" id="L211">    }</span>
-<span class="nc" id="L212">    return score;</span>
+<span class="nc" id="L212">    }</span>
+<span class="nc" id="L213">    return score;</span>
   }
 
   @Override
   public int getPileHeight(int pileNum) throws IllegalArgumentException, IllegalStateException {
-<span class="nc bnc" id="L217" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L218">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L218" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L219">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="nc bnc" id="L221" title="All 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= tableau.size()) {</span>
-<span class="nc" id="L222">      throw new IllegalArgumentException(&quot;invalid pile index&quot;);</span>
+<span class="pc bpc" id="L222" title="2 of 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= tableau.size()) {</span>
+<span class="nc" id="L223">      throw new IllegalArgumentException(&quot;invalid pile index&quot;);</span>
     }
-<span class="nc" id="L224">    return tableau.get(pileNum).size();</span>
+<span class="fc" id="L225">    return tableau.get(pileNum).size();</span>
 
 
   }
@@ -229,88 +230,88 @@ import klondike.model.hw02.TableauPile;
   @Override
   public ExtendedCard getCardAt(int pileNum, int card)
       throws IllegalArgumentException, IllegalStateException {
-<span class="pc bpc" id="L232" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L233">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L233" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L234">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="pc bpc" id="L236" title="2 of 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= tableau.size()) {</span>
-<span class="nc" id="L237">      throw new IllegalArgumentException(&quot;coordinates do not exist&quot;);</span>
+<span class="pc bpc" id="L237" title="2 of 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= tableau.size()) {</span>
+<span class="nc" id="L238">      throw new IllegalArgumentException(&quot;coordinates do not exist&quot;);</span>
     }
 
-<span class="fc" id="L240">    TableauPile pile = tableau.get(pileNum);</span>
+<span class="fc" id="L241">    TableauPile pile = tableau.get(pileNum);</span>
 
-<span class="pc bpc" id="L242" title="1 of 2 branches missed.">    if (pile.isEmpty()) {</span>
-<span class="nc" id="L243">      throw new IllegalArgumentException(&quot;pile is empty&quot;);</span>
+<span class="pc bpc" id="L243" title="1 of 2 branches missed.">    if (pile.isEmpty()) {</span>
+<span class="nc" id="L244">      throw new IllegalArgumentException(&quot;pile is empty&quot;);</span>
     }
 
-<span class="pc bpc" id="L246" title="2 of 4 branches missed.">    if (card &lt; 0 || card &gt;= pile.size()) {</span>
-<span class="nc" id="L247">      throw new IllegalArgumentException(&quot;coordinates do not exist&quot;);</span>
+<span class="pc bpc" id="L247" title="2 of 4 branches missed.">    if (card &lt; 0 || card &gt;= pile.size()) {</span>
+<span class="nc" id="L248">      throw new IllegalArgumentException(&quot;coordinates do not exist&quot;);</span>
 
     }
 
-<span class="pc bpc" id="L251" title="1 of 2 branches missed.">    if (!pile.getCards().get(card).isVisible()) {</span>
-<span class="nc" id="L252">      throw new IllegalArgumentException(&quot;card is not visible&quot;);</span>
+<span class="pc bpc" id="L252" title="1 of 2 branches missed.">    if (!pile.getCards().get(card).isVisible()) {</span>
+<span class="nc" id="L253">      throw new IllegalArgumentException(&quot;card is not visible&quot;);</span>
     }
 
-<span class="fc" id="L255">    return pile.getCards().get(card);</span>
+<span class="fc" id="L256">    return pile.getCards().get(card);</span>
 
   }
 
   @Override
   public ExtendedCard getCardAt(int foundationPile)
       throws IllegalArgumentException, IllegalStateException {
-<span class="pc bpc" id="L262" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L263">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L263" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L264">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
-<span class="pc bpc" id="L265" title="2 of 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundation.size()) {</span>
-<span class="nc" id="L266">      throw new IllegalArgumentException(&quot;foundation pile number is invalid&quot;);</span>
+<span class="pc bpc" id="L266" title="2 of 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundation.size()) {</span>
+<span class="nc" id="L267">      throw new IllegalArgumentException(&quot;foundation pile number is invalid&quot;);</span>
     }
 
-<span class="fc" id="L269">    FoundationPile pile = foundation.get(foundationPile);</span>
+<span class="fc" id="L270">    FoundationPile pile = foundation.get(foundationPile);</span>
 
-<span class="pc bpc" id="L271" title="1 of 2 branches missed.">    if (pile.isEmpty()) {</span>
-<span class="fc" id="L272">      return null;</span>
+<span class="fc bfc" id="L272" title="All 2 branches covered.">    if (pile.isEmpty()) {</span>
+<span class="fc" id="L273">      return null;</span>
     }
-<span class="nc" id="L274">    return (ExtendedCard) pile.isVisible();</span>
+<span class="fc" id="L275">    return (ExtendedCard) pile.isVisible();</span>
 
   }
 
   @Override
   public boolean isCardVisible(int pileNum, int card)
       throws IllegalArgumentException, IllegalStateException {
-<span class="pc bpc" id="L281" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L282">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L282" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L283">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
 
     }
-<span class="pc bpc" id="L285" title="2 of 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= tableau.size()) {</span>
-<span class="nc" id="L286">      throw new IllegalArgumentException(&quot;pile number is invalid&quot;);</span>
+<span class="pc bpc" id="L286" title="2 of 4 branches missed.">    if (pileNum &lt; 0 || pileNum &gt;= tableau.size()) {</span>
+<span class="nc" id="L287">      throw new IllegalArgumentException(&quot;pile number is invalid&quot;);</span>
     }
-<span class="fc" id="L288">    TableauPile pile = tableau.get(pileNum);</span>
+<span class="fc" id="L289">    TableauPile pile = tableau.get(pileNum);</span>
 
-<span class="pc bpc" id="L290" title="2 of 4 branches missed.">    if (card &lt; 0 || card &gt;= pile.size()) {</span>
-<span class="nc" id="L291">      throw new IllegalArgumentException(&quot;card number is invalid&quot;);</span>
+<span class="pc bpc" id="L291" title="2 of 4 branches missed.">    if (card &lt; 0 || card &gt;= pile.size()) {</span>
+<span class="nc" id="L292">      throw new IllegalArgumentException(&quot;card number is invalid&quot;);</span>
     }
 
-<span class="fc" id="L294">    return pile.getCards().get(card).isVisible();</span>
+<span class="fc" id="L295">    return pile.getCards().get(card).isVisible();</span>
 
   }
 
   @Override
   public List&lt;ExtendedCard&gt; getDrawCards() throws IllegalStateException {
-<span class="pc bpc" id="L300" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L301">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L301" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L302">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="fc" id="L304">    return new ArrayList&lt;&gt;(drawPile);</span>
+<span class="fc" id="L305">    return new ArrayList&lt;&gt;(drawPile);</span>
 
   }
 
   @Override
   public int getNumFoundations() throws IllegalStateException {
-<span class="pc bpc" id="L310" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L311">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L311" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L312">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
-<span class="fc" id="L313">    return foundation.size();</span>
+<span class="fc" id="L314">    return foundation.size();</span>
 
   }
 
@@ -321,31 +322,31 @@ import klondike.model.hw02.TableauPile;
    */
   @Override
   public void moveDraw(int destPile) {
-<span class="nc bnc" id="L324" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L325">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="nc bnc" id="L325" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L326">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
-<span class="nc bnc" id="L327" title="All 4 branches missed.">    if (destPile &lt; 0 || destPile &gt;= tableau.size()) {</span>
-<span class="nc" id="L328">      throw new IllegalArgumentException(&quot;destination pile does not exist&quot;);</span>
+<span class="nc bnc" id="L328" title="All 4 branches missed.">    if (destPile &lt; 0 || destPile &gt;= tableau.size()) {</span>
+<span class="nc" id="L329">      throw new IllegalArgumentException(&quot;destination pile does not exist&quot;);</span>
     }
-<span class="nc bnc" id="L330" title="All 2 branches missed.">    if (discardPile.isEmpty()) {</span>
-<span class="nc" id="L331">      throw new IllegalStateException(&quot;discard pile is empty&quot;);</span>
+<span class="nc bnc" id="L331" title="All 2 branches missed.">    if (drawPile.isEmpty()) {</span>
+<span class="nc" id="L332">      throw new IllegalStateException(&quot;draw pile is empty&quot;);</span>
     }
 
-<span class="nc" id="L334">    ExtendedCard topDrawCard = discardPile.remove(discardPile.size() - 1);</span>
-<span class="nc" id="L335">    TableauPile destination = tableau.get(destPile);</span>
+<span class="nc" id="L335">    ExtendedCard topDrawCard = discardPile.remove(discardPile.size() - 1);</span>
+<span class="nc" id="L336">    TableauPile destination = tableau.get(destPile);</span>
 
 
-<span class="nc bnc" id="L338" title="All 2 branches missed.">    if (!destination.isEmpty()) {</span>
-<span class="nc" id="L339">      ExtendedCard destCard = destination.getCards().get(destination.size() - 1);</span>
+<span class="nc bnc" id="L339" title="All 2 branches missed.">    if (!destination.isEmpty()) {</span>
+<span class="nc" id="L340">      ExtendedCard destCard = destination.getCards().get(destination.size() - 1);</span>
 
 
-<span class="nc bnc" id="L342" title="All 2 branches missed.">      if (!canMoveTo(topDrawCard, destCard)) {</span>
-<span class="nc" id="L343">        discardPile.add(topDrawCard);</span>
-<span class="nc" id="L344">        throw new IllegalStateException(&quot;Can't add card to destination&quot;);</span>
+<span class="nc bnc" id="L343" title="All 2 branches missed.">      if (!canMoveTo(topDrawCard, destCard)) {</span>
+<span class="nc" id="L344">        discardPile.add(topDrawCard);</span>
+<span class="nc" id="L345">        throw new IllegalStateException(&quot;Can't add card to destination&quot;);</span>
       }
-<span class="nc" id="L346">      destination.addCard(topDrawCard);</span>
+<span class="nc" id="L347">      destination.addCard(topDrawCard);</span>
     }
-<span class="nc" id="L348">  }</span>
+<span class="nc" id="L349">  }</span>
 
   /**
    * Rule for if cards can be moved from 1 pile to another, rule depends on game type.
@@ -364,7 +365,7 @@ import klondike.model.hw02.TableauPile;
    * @return card A and B are same color or not.
    */
   protected boolean sameColor(ExtendedCard cardA, ExtendedCard cardB) {
-<span class="nc bnc" id="L367" title="All 8 branches missed.">    return (isRed(cardA) &amp;&amp; isRed(cardB)) || (isBlack(cardA) &amp;&amp; isBlack(cardB));</span>
+<span class="pc bpc" id="L368" title="5 of 8 branches missed.">    return (isRed(cardA) &amp;&amp; isRed(cardB)) || (isBlack(cardA) &amp;&amp; isBlack(cardB));</span>
   }
 
   /**
@@ -374,7 +375,7 @@ import klondike.model.hw02.TableauPile;
    * @return card is a diamond or heart.
    */
   protected boolean isRed(ExtendedCard card) {
-<span class="nc bnc" id="L377" title="All 4 branches missed.">    return card.getSuit().equals(&quot;♡&quot;) || card.getSuit().equals(&quot;♢&quot;);</span>
+<span class="pc bpc" id="L378" title="2 of 4 branches missed.">    return card.getSuit().equals(&quot;♡&quot;) || card.getSuit().equals(&quot;♢&quot;);</span>
   }
 
   /**
@@ -384,7 +385,7 @@ import klondike.model.hw02.TableauPile;
    * @return card is black or not.
    */
   protected boolean isBlack(ExtendedCard card) {
-<span class="nc bnc" id="L387" title="All 4 branches missed.">    return card.getSuit().equals(&quot;♠&quot;) || card.getSuit().equals(&quot;♣&quot;);</span>
+<span class="pc bpc" id="L388" title="1 of 4 branches missed.">    return card.getSuit().equals(&quot;♠&quot;) || card.getSuit().equals(&quot;♣&quot;);</span>
   }
 
   /**
@@ -396,43 +397,43 @@ import klondike.model.hw02.TableauPile;
    */
   @Override
   public void moveToFoundation(int srcPile, int foundationPile) {
-<span class="pc bpc" id="L399" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L400">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="pc bpc" id="L400" title="1 of 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L401">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="pc bpc" id="L403" title="2 of 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundation.size()) {</span>
-<span class="nc" id="L404">      throw new IllegalArgumentException(&quot;invalid foundation index&quot;);</span>
+<span class="pc bpc" id="L404" title="2 of 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundation.size()) {</span>
+<span class="nc" id="L405">      throw new IllegalArgumentException(&quot;invalid foundation index&quot;);</span>
     }
 
-<span class="pc bpc" id="L407" title="2 of 4 branches missed.">    if (srcPile &lt; 0 || srcPile &gt;= tableau.size()) {</span>
-<span class="nc" id="L408">      throw new IllegalArgumentException(&quot;invalid source pile&quot;);</span>
+<span class="pc bpc" id="L408" title="2 of 4 branches missed.">    if (srcPile &lt; 0 || srcPile &gt;= tableau.size()) {</span>
+<span class="nc" id="L409">      throw new IllegalArgumentException(&quot;invalid source pile&quot;);</span>
     }
 
-<span class="fc" id="L411">    TableauPile source = tableau.get(srcPile);</span>
-<span class="pc bpc" id="L412" title="1 of 2 branches missed.">    if (source.isEmpty()) {</span>
-<span class="nc" id="L413">      throw new IllegalArgumentException(&quot;source pile is empty&quot;);</span>
+<span class="fc" id="L412">    TableauPile source = tableau.get(srcPile);</span>
+<span class="pc bpc" id="L413" title="1 of 2 branches missed.">    if (source.isEmpty()) {</span>
+<span class="nc" id="L414">      throw new IllegalArgumentException(&quot;source pile is empty&quot;);</span>
     }
 
-<span class="fc" id="L416">    ExtendedCard topCard = source.getCards().get(source.size() - 1);</span>
-<span class="fc" id="L417">    FoundationPile destination = foundation.get(foundationPile);</span>
+<span class="fc" id="L417">    ExtendedCard topCard = source.getCards().get(source.size() - 1);</span>
+<span class="fc" id="L418">    FoundationPile destination = foundation.get(foundationPile);</span>
 
-<span class="pc bpc" id="L419" title="1 of 2 branches missed.">    if (destination.isEmpty()) {</span>
-<span class="pc bpc" id="L420" title="1 of 2 branches missed.">      if (topCard.getValue() != 1) {</span>
-<span class="fc" id="L421">        throw new IllegalStateException(&quot;only an ace can start the foundation pile.&quot;);</span>
+<span class="pc bpc" id="L420" title="1 of 2 branches missed.">    if (destination.isEmpty()) {</span>
+<span class="fc bfc" id="L421" title="All 2 branches covered.">      if (topCard.getValue() != 1) {</span>
+<span class="fc" id="L422">        throw new IllegalStateException(&quot;only an ace can start the foundation pile.&quot;);</span>
 
       }
     } else {
 
-<span class="nc" id="L426">      ExtendedCard foundationTop = (ExtendedCard) destination.isVisible();</span>
-<span class="nc bnc" id="L427" title="All 2 branches missed.">      if (!foundationTop.getSuit().equals(topCard.getSuit())</span>
-<span class="nc bnc" id="L428" title="All 2 branches missed.">          || topCard.getValue() != foundationTop.getValue() + 1) {</span>
-<span class="nc" id="L429">        throw new IllegalStateException(&quot;Card cannot be placed on foundation pile.&quot;);</span>
+<span class="nc" id="L427">      ExtendedCard foundationTop = (ExtendedCard) destination.isVisible();</span>
+<span class="nc bnc" id="L428" title="All 2 branches missed.">      if (!foundationTop.getSuit().equals(topCard.getSuit())</span>
+<span class="nc bnc" id="L429" title="All 2 branches missed.">          || topCard.getValue() != foundationTop.getValue() + 1) {</span>
+<span class="nc" id="L430">        throw new IllegalStateException(&quot;Card cannot be placed on foundation pile.&quot;);</span>
       }
     }
-<span class="nc" id="L432">    source.removeCard();</span>
-<span class="nc" id="L433">    destination.addCard(topCard);</span>
+<span class="fc" id="L433">    source.removeCard();</span>
+<span class="fc" id="L434">    destination.addCard(topCard);</span>
 
-<span class="nc" id="L435">  }</span>
+<span class="fc" id="L436">  }</span>
 
   /**
    * moves the draw card from the top straight to the foundation.
@@ -441,54 +442,54 @@ import klondike.model.hw02.TableauPile;
    */
   @Override
   public void moveDrawToFoundation(int foundationPile) {
-<span class="nc bnc" id="L444" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L445">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="nc bnc" id="L445" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L446">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="nc bnc" id="L448" title="All 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundation.size()) {</span>
-<span class="nc" id="L449">      throw new IllegalArgumentException(&quot;invalid foundation index, foundation does not exist&quot;);</span>
+<span class="nc bnc" id="L449" title="All 4 branches missed.">    if (foundationPile &lt; 0 || foundationPile &gt;= foundation.size()) {</span>
+<span class="nc" id="L450">      throw new IllegalArgumentException(&quot;invalid foundation index, foundation does not exist&quot;);</span>
     }
 
-<span class="nc bnc" id="L452" title="All 2 branches missed.">    if (discardPile.isEmpty()) {</span>
-<span class="nc" id="L453">      throw new IllegalStateException(&quot;discard pile is empty&quot;);</span>
+<span class="nc bnc" id="L453" title="All 2 branches missed.">    if (discardPile.isEmpty()) {</span>
+<span class="nc" id="L454">      throw new IllegalStateException(&quot;discard pile is empty&quot;);</span>
     }
 
-<span class="nc" id="L456">    ExtendedCard topMostDraw = discardPile.get(discardPile.size() - 1);</span>
+<span class="nc" id="L457">    ExtendedCard topMostDraw = discardPile.get(discardPile.size() - 1);</span>
 
-<span class="nc" id="L458">    FoundationPile destination = foundation.get(foundationPile);</span>
+<span class="nc" id="L459">    FoundationPile destination = foundation.get(foundationPile);</span>
 
-<span class="nc bnc" id="L460" title="All 2 branches missed.">    if (!destination.canAddCard(topMostDraw)) {</span>
-<span class="nc" id="L461">      throw new IllegalStateException(&quot;Cannot add card to destination&quot;);</span>
+<span class="nc bnc" id="L461" title="All 2 branches missed.">    if (!destination.canAddCard(topMostDraw)) {</span>
+<span class="nc" id="L462">      throw new IllegalStateException(&quot;Cannot add card to destination&quot;);</span>
     }
 
-<span class="nc" id="L464">    discardPile.remove(discardPile.size() - 1);</span>
-<span class="nc" id="L465">    destination.addCard(topMostDraw);</span>
+<span class="nc" id="L465">    discardPile.remove(discardPile.size() - 1);</span>
+<span class="nc" id="L466">    destination.addCard(topMostDraw);</span>
 
 
-<span class="nc" id="L468">  }</span>
+<span class="nc" id="L469">  }</span>
 
   @Override
   public void discardDraw() {
-<span class="nc bnc" id="L472" title="All 2 branches missed.">    if (!gameStarted) {</span>
-<span class="nc" id="L473">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
+<span class="nc bnc" id="L473" title="All 2 branches missed.">    if (!gameStarted) {</span>
+<span class="nc" id="L474">      throw new IllegalStateException(&quot;Game not started.&quot;);</span>
     }
 
-<span class="nc bnc" id="L476" title="All 2 branches missed.">    if (drawPile.isEmpty()) {</span>
-<span class="nc bnc" id="L477" title="All 2 branches missed.">      if (discardPile.isEmpty()) {</span>
-<span class="nc" id="L478">        throw new IllegalStateException(&quot;No card in discard and draw piles&quot;);</span>
+<span class="nc bnc" id="L477" title="All 2 branches missed.">    if (drawPile.isEmpty()) {</span>
+<span class="nc bnc" id="L478" title="All 2 branches missed.">      if (discardPile.isEmpty()) {</span>
+<span class="nc" id="L479">        throw new IllegalStateException(&quot;No card in discard and draw piles&quot;);</span>
       }
-<span class="nc" id="L480">      Collections.reverse(discardPile);</span>
-<span class="nc" id="L481">      drawPile.addAll(discardPile);</span>
-<span class="nc" id="L482">      discardPile.clear();</span>
+<span class="nc" id="L481">      Collections.reverse(discardPile);</span>
+<span class="nc" id="L482">      drawPile.addAll(discardPile);</span>
+<span class="nc" id="L483">      discardPile.clear();</span>
 
     }
-<span class="nc bnc" id="L485" title="All 2 branches missed.">    if (drawPile.isEmpty()) {</span>
-<span class="nc" id="L486">      throw new IllegalStateException(&quot;No card in draw pile.&quot;);</span>
+<span class="nc bnc" id="L486" title="All 2 branches missed.">    if (drawPile.isEmpty()) {</span>
+<span class="nc" id="L487">      throw new IllegalStateException(&quot;No card in draw pile.&quot;);</span>
     }
 
-<span class="nc" id="L489">    ExtendedCard discarded = drawPile.remove(0);</span>
-<span class="nc" id="L490">    discardPile.add(discarded);</span>
-<span class="nc" id="L491">  }</span>
+<span class="nc" id="L490">    ExtendedCard discarded = drawPile.remove(0);</span>
+<span class="nc" id="L491">    discardPile.add(discarded);</span>
+<span class="nc" id="L492">  }</span>
 
 }
 

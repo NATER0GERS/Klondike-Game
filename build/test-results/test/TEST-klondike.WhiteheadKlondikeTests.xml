@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="klondike.WhiteheadKlondikeTests" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-10-24T00:29:19" hostname="NATHAN-XPS" time="0.003">
+  <properties/>
+  <testcase name="testStartGameWithNoPiles" classname="klondike.WhiteheadKlondikeTests" time="0.0"/>
+  <testcase name="testStartGameWithNullDeck" classname="klondike.WhiteheadKlondikeTests" time="0.001"/>
+  <testcase name="testMovePileToEmptyPile" classname="klondike.WhiteheadKlondikeTests" time="0.0"/>
+  <testcase name="testMovePileDifferentSuits" classname="klondike.WhiteheadKlondikeTests" time="0.001"/>
+  <testcase name="testCreateCompleteDeck" classname="klondike.WhiteheadKlondikeTests" time="0.0"/>
+  <testcase name="testAllCardsAreVisibleAfterStart" classname="klondike.WhiteheadKlondikeTests" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

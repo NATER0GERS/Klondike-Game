@@ -64,7 +64,7 @@ public class KlondikeViewTests {
         +
         "A♣   ?   ?\n"
         +
-        "  A♠   ?\n"
+        "  A♢   ?\n"
         +
         "    2♡";
     assertEquals(expected, view.toString());

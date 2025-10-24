@@ -24,12 +24,12 @@ import java.util.List;
 
   @Override
   public void addCard(ExtendedCard card) {
-<span class="nc bnc" id="L27" title="All 2 branches missed.">    if (!canAddCard(card)) {</span>
+<span class="pc bpc" id="L27" title="1 of 2 branches missed.">    if (!canAddCard(card)) {</span>
 <span class="nc" id="L28">      throw new IllegalStateException(&quot;Can't add card this card to the foundation pile.&quot;);</span>
     }
-<span class="nc" id="L30">    cards.add(card);</span>
+<span class="fc" id="L30">    cards.add(card);</span>
 
-<span class="nc" id="L32">  }</span>
+<span class="fc" id="L32">  }</span>
 
   @Override
   public boolean isEmpty() {
@@ -43,16 +43,16 @@ import java.util.List;
 
   @Override
   public Card isVisible() {
-<span class="nc bnc" id="L46" title="All 2 branches missed.">    if (cards.isEmpty()) {</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">    if (cards.isEmpty()) {</span>
 <span class="nc" id="L47">      return null;</span>
     }
-<span class="nc" id="L49">    return cards.get(cards.size() - 1);</span>
+<span class="fc" id="L49">    return cards.get(cards.size() - 1);</span>
   }
 
   @Override
   public boolean canAddCard(ExtendedCard c) {
-<span class="nc bnc" id="L54" title="All 2 branches missed.">    if (cards.isEmpty()) {</span>
-<span class="nc bnc" id="L55" title="All 2 branches missed.">      return c.getValue() == 1;</span>
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">    if (cards.isEmpty()) {</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">      return c.getValue() == 1;</span>
     }
 <span class="nc" id="L57">    ExtendedCard topCard = (ExtendedCard) isVisible();</span>
 <span class="nc bnc" id="L58" title="All 4 branches missed.">    return c.getSuit().equals(topCard.getSuit()) &amp;&amp; c.getValue() == topCard.getValue();</span>
